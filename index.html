@@ -50,7 +50,7 @@
     --line:rgba(21,19,15,0.13); --line2:rgba(21,19,15,0.08);
     --muted:#7d7566; --body:#3a352d;
     --accent:#c2410c; --accent-soft:#e8dfd2;
-    /* section palette — heat-warm through cool, all desaturated so it stays editorial */
+    /* section palette , heat-warm through cool, all desaturated so it stays editorial */
     --c1:#c2410c; --c2:#b45309; --c3:#17616b; --c4:#5a6b2f; --c5:#4a4b8f; --c6:#9b2f4a; --c7:#2f6b4f;
   }
   /* each section carries its own hue */
@@ -77,7 +77,7 @@
   /* the one graphic motif: a thin measured rule */
   .heatline{height:1px;width:100%;background:var(--ink);opacity:0.75;}
 
-  /* nav — quiet, typographic */
+  /* nav , quiet, typographic */
   .nav{position:sticky;top:0;z-index:50;background:rgba(251,251,249,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
   .nav-inner{max-width:1060px;margin:0 auto;padding:15px 34px;display:flex;align-items:center;gap:26px;}
   .nav .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:16px;letter-spacing:-0.01em;text-decoration:none;}
@@ -108,14 +108,14 @@
   .hero-portrait .frame-tag{position:absolute;left:0;bottom:-26px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);}
   @media(max-width:780px){.hero{grid-template-columns:1fr;gap:34px;padding-top:56px;}.hero h1{font-size:58px;}.hero-portrait image-slot{height:290px;}}
 
-  /* ticker — reduced to a quiet single rule of facts */
+  /* ticker , reduced to a quiet single rule of facts */
   .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;overflow:hidden;white-space:nowrap;padding:13px 0;}
   .ticker-track{display:inline-block;animation:scroll 46s linear infinite;}
   .ticker-track span{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin:0 20px;}
   .ticker-track span b{color:var(--ink);font-weight:500;}
   @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 
-  /* section heads — number in the margin */
+  /* section heads , number in the margin */
   .sec{padding:66px 0;border-bottom:1px solid var(--line2);}
   .sec:last-of-type{border-bottom:0;}
   .sec-num{display:block;width:34px;height:3px;background:var(--sec);margin-bottom:16px;}
@@ -125,7 +125,7 @@
   .sec .sec-note{font-size:15.5px;color:var(--body);margin:8px 0 36px 0;max-width:58ch;line-height:1.6;}
   .sec .sec-note strong{color:var(--ink);font-weight:600;}
 
-  /* SAYA feature — one deliberate slab, no rounding */
+  /* SAYA feature , one deliberate slab, no rounding */
   .saya{display:grid;grid-template-columns:1.15fr 1fr;gap:0;border:1px solid var(--ink);background:var(--card);}
   .saya-left{padding:42px;display:flex;flex-direction:column;}
   .saya-badge{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
@@ -163,7 +163,7 @@
   .vid-howto b{color:var(--accent);font-weight:500;}
   @media(max-width:640px){.videos{grid-template-columns:1fr;}}
 
-  /* work / clubs — index rows, not cards */
+  /* work / clubs , index rows, not cards */
   .work{background:transparent;border:0;border-bottom:1px solid var(--line2);padding:22px 4px;display:grid;grid-template-columns:170px 1fr;gap:26px;align-items:start;text-decoration:none;transition:background .18s,box-shadow .18s;}
   .work:hover{background:rgba(21,19,15,0.025);box-shadow:inset 3px 0 0 var(--sec);}
   .work .role{color:var(--sec);}
@@ -256,7 +256,7 @@
       <div class="hero-text">
         <p class="hi-eyebrow">Student · Engineer · Builder</p>
         <h1>I build things<br>that <span class="serif">matter.</span></h1>
-        <p class="sub">I'm <strong>Veer Singh Sahni</strong>, a senior at American United School in Kuwait. Right now I'm building <strong>Saya</strong> — a low-cost wearable that warns outdoor workers before heat becomes deadly. I also lead a CS club, design game worlds, box, and ship real software.</p>
+        <p class="sub">I'm <strong>Veer Singh Sahni</strong>, a senior at American United School in Kuwait. Right now I'm building <strong>Saya</strong> , a low-cost wearable that warns outdoor workers before heat becomes deadly. I also lead a CS club, design game worlds, box, and ship real software.</p>
         <div class="hero-cta">
           <a class="btn primary" href="saya.html">See Saya →</a>
           <a class="btn ghost" href="saya.html#video">Watch the build</a>
@@ -295,12 +295,12 @@
     <!-- SAYA -->
     <section class="sec" id="saya">
       <div class="sec-head"><span class="sec-num"></span><h2>The work I care about <span class="serif">most</span></h2></div>
-      <p class="sec-note">My deepest project — a year of research, hardware, and a real field study in Kuwait's 115°F summer.</p>
+      <p class="sec-note">My deepest project , a year of research, hardware, and a real field study in Kuwait's 115°F summer.</p>
       <div class="saya">
         <div class="saya-left">
           <div class="saya-badge">★ Flagship · 2024–present</div>
           <h3>A wearable that warns workers <span class="serif">before</span> heat turns deadly.</h3>
-          <p>Outdoor workers in the Gulf face heat that kills — often before they realize they're in danger. Saya is a low-cost wrist wearable that continuously monitors the body and the environment and issues early, staged warnings of heat strain. It pairs with a field study asking whether danger actually strikes outside the legally protected hours.</p>
+          <p>Outdoor workers in the Gulf face heat that kills , often before they realize they're in danger. Saya is a low-cost wrist wearable that continuously monitors the body and the environment and issues early, staged warnings of heat strain. It pairs with a field study asking whether danger actually strikes outside the legally protected hours.</p>
           <div class="saya-tags"><span>Hardware</span><span>Firmware</span><span>Research</span><span>Public health</span></div>
           <a class="btn primary" href="saya.html">Explore the full project →</a>
           <p style="font-size:14.5px;color:var(--muted);margin:14px 0 0 0;line-height:1.6;">The project site has the full build log, an interactive 3D model of the watch, and a <a href="heat-risk.html">live heat-risk tool</a> for Kuwait.</p>
@@ -314,43 +314,43 @@
     <!-- POLICY GOAL -->
     <section class="sec" id="policy">
       <div class="sec-head"><span class="sec-num"></span><h2>What I'm working <span class="serif">toward</span></h2></div>
-      <p class="sec-note">A device only matters if it changes something. Here is the change I'm arguing for — and the evidence I'm gathering to support it.</p>
+      <p class="sec-note">A device only matters if it changes something. Here is the change I'm arguing for , and the evidence I'm gathering to support it.</p>
       <div class="also" style="margin-top:22px;">
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">The thesis</h4>
-            <p style="font-size:16px;line-height:1.5;"><strong>Heat protection should be triggered by conditions and physiology — not by the calendar and the clock.</strong></p>
-            <p>Kuwait's midday work ban runs 11:00–16:00, from 1 June to 31 August. It is a real protection and it saves lives. But it protects by <em>time</em>, and the human body doesn't work on a schedule. My study is testing whether dangerous heat strain is happening in the hours the law leaves open — and if it is, the rule should follow the conditions, the way <strong>ISO 7243</strong> and most modern occupational standards already do.</p>
+            <p style="font-size:16px;line-height:1.5;"><strong>Heat protection should be triggered by conditions and physiology , not by the calendar and the clock.</strong></p>
+            <p>Kuwait's midday work ban runs 11:00–16:00, from 1 June to 31 August. It is a real protection and it saves lives. But it protects by <em>time</em>, and the human body doesn't work on a schedule. My study is testing whether dangerous heat strain is happening in the hours the law leaves open , and if it is, the rule should follow the conditions, the way <strong>ISO 7243</strong> and most modern occupational standards already do.</p>
           </div>
         </div>
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">Acclimatisation protocols for new workers</h4>
-            <p>This is the change I'd push for first, and it costs almost nothing. In occupational heat-death investigations, a large share of fatalities occur in a worker's <strong>first days on the job</strong> — before the body has adapted. Yet workers arrive in Kuwait from cooler climates and go straight into 115°F heat with no ramp-up. A graduated <strong>7–14 day exposure protocol</strong> requires no equipment and would likely save more lives than any device, including mine.</p>
+            <p>This is the change I'd push for first, and it costs almost nothing. In occupational heat-death investigations, a large share of fatalities occur in a worker's <strong>first days on the job</strong> , before the body has adapted. Yet workers arrive in Kuwait from cooler climates and go straight into 115°F heat with no ramp-up. A graduated <strong>7–14 day exposure protocol</strong> requires no equipment and would likely save more lives than any device, including mine.</p>
           </div>
         </div>
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">Cooling stations that can actually treat heat stroke</h4>
-            <p>For heat stroke, <strong>cold-water immersion</strong> is the treatment standard, and it works only if applied within minutes. A tub, water and ice at every large site is inexpensive — but almost no Gulf site has one. I'd argue for designated cooling stations with <strong>shade, cold drinking water, and immersion capability</strong>, at an enforced maximum distance from the work area, because "provide shade" without a number gets ignored.</p>
+            <p>For heat stroke, <strong>cold-water immersion</strong> is the treatment standard, and it works only if applied within minutes. A tub, water and ice at every large site is inexpensive , but almost no Gulf site has one. I'd argue for designated cooling stations with <strong>shade, cold drinking water, and immersion capability</strong>, at an enforced maximum distance from the work area, because "provide shade" without a number gets ignored.</p>
           </div>
         </div>
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">Training supervisors, not only workers</h4>
-            <p>A warning is worthless if a worker isn't allowed to act on it. Symptom-recognition training should be mandatory for <strong>supervisors</strong>, alongside an explicit right for a worker to stop without penalty. This is why Saya logs whether an alert was acknowledged and whether rest actually followed — protection has to be verifiable, not just advisory.</p>
+            <p>A warning is worthless if a worker isn't allowed to act on it. Symptom-recognition training should be mandatory for <strong>supervisors</strong>, alongside an explicit right for a worker to stop without penalty. This is why Saya logs whether an alert was acknowledged and whether rest actually followed , protection has to be verifiable, not just advisory.</p>
           </div>
         </div>
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">Taking it to the people who can change the rule</h4>
-            <p>A finding only matters if it reaches the people who write policy. I'm working to present this research directly to officials responsible for labour and worker safety in Kuwait — because the argument for condition-based protection has to be made to them, with data, not just published.</p>
+            <p>A finding only matters if it reaches the people who write policy. I'm working to present this research directly to officials responsible for labour and worker safety in Kuwait , because the argument for condition-based protection has to be made to them, with data, not just published.</p>
           </div>
         </div>
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">Where I am honest about the limits</h4>
-            <p>I haven't finished collecting data yet, so these are the changes I'm <em>working toward</em> — not conclusions I've earned. If my trials show strain stays inside the banned hours, that's a finding too, and the recommendation changes. The point of doing the study is that the evidence decides, not me.</p>
+            <p>I haven't finished collecting data yet, so these are the changes I'm <em>working toward</em> , not conclusions I've earned. If my trials show strain stays inside the banned hours, that's a finding too, and the recommendation changes. The point of doing the study is that the evidence decides, not me.</p>
           </div>
         </div>
       </div>
@@ -359,7 +359,7 @@
     <!-- PAPERS & COLLABS -->
     <section class="sec" id="papers">
       <div class="sec-head"><span class="sec-num"></span><h2>Papers &amp; <span class="serif">collaborations</span></h2></div>
-      <p class="sec-note">Two studies behind Saya — and the academics I'm lucky to work with. <strong>I collaborate with university professors across three countries.</strong></p>
+      <p class="sec-note">Two studies behind Saya , and the academics I'm lucky to work with. <strong>I collaborate with university professors across three countries.</strong></p>
       <div class="also">
         <div class="work">
           <div class="role">Published December 3, 2026 · NHSJS</div>
@@ -368,7 +368,7 @@
         </div>
         <div class="work">
           <div class="role">Field study · May 2027 · Kuwait University ethics approval</div>
-          <h4>V1 Study Paper — The Field Study</h4>
+          <h4>V1 Study Paper , The Field Study</h4>
           <p>The full study will follow 25–30 outdoor workers in Kuwait over 10 days in May 2027, testing whether heat strain strikes outside the legal work-ban hours. The study has ethical approval from Kuwait University (approval code KU-CLS-26-06-15).</p>
         </div>
         <div class="work">
@@ -382,27 +382,27 @@
     <!-- SKILLS -->
     <section class="sec" id="skills">
       <div class="sec-head"><span class="sec-num"></span><h2>Tools I <span class="serif">actually use</span></h2></div>
-      <p class="sec-note">I started on <strong>Scratch at nine</strong>, dragging blocks together to make things move. Nothing sophisticated — but it's where I learned that if you can describe what you want precisely enough, you can make a machine do it. Everything since has been the same instinct with better tools.</p>
+      <p class="sec-note">I started on <strong>Scratch at nine</strong>, dragging blocks together to make things move. Nothing sophisticated , but it's where I learned that if you can describe what you want precisely enough, you can make a machine do it. Everything since has been the same instinct with better tools.</p>
       <div class="also" style="margin-top:22px;">
         <div class="work">
           <div class="role">Software</div>
           <div>
             <h4 style="margin-bottom:5px;">Python · C++ / Arduino</h4>
-            <p><strong>C++ on Arduino</strong> is what Saya runs on — I wrote the firmware that reads the sensors over I²C, learns each worker's baseline, and drives the staged alerts. <strong>Python</strong> for data work: processing logged sensor output and analysing trial results.</p>
+            <p><strong>C++ on Arduino</strong> is what Saya runs on , I wrote the firmware that reads the sensors over I²C, learns each worker's baseline, and drives the staged alerts. <strong>Python</strong> for data work: processing logged sensor output and analysing trial results.</p>
           </div>
         </div>
         <div class="work">
           <div class="role">Web</div>
           <div>
             <h4 style="margin-bottom:5px;">HTML · CSS · JavaScript · React Native</h4>
-            <p>This site, my Computer Science Club's site, and the <a href="heat-risk.html">live Kuwait heat-risk tool</a> — which pulls real weather data and computes the heat index in the browser using the same equation as Saya's firmware. I also helped build the <strong>RoadHero</strong> app in React Native for a family-owned business.</p>
+            <p>This site, my Computer Science Club's site, and the <a href="heat-risk.html">live Kuwait heat-risk tool</a> , which pulls real weather data and computes the heat index in the browser using the same equation as Saya's firmware. I also helped build the <strong>RoadHero</strong> app in React Native for a family-owned business.</p>
           </div>
         </div>
         <div class="work">
           <div class="role">Hardware</div>
           <div>
             <h4 style="margin-bottom:5px;">Schematic capture · sensor integration · soldering</h4>
-            <p>I built Saya's first prototypes on breadboard — wiring PPG, temperature, humidity and motion sensors onto a shared I²C bus, resolving address conflicts, and driving motors and a piezo buzzer through transistor circuits. I did the initial schematic capture and component selection in <strong>Flux.ai</strong> and <strong>KiCad</strong>, then worked with an electronics engineer to take it to a manufacturable four-layer board. I read and correct the full manufacturing file set myself — schematics, PCB layout, Gerbers, BOMs and pick-and-place files.</p>
+            <p>I built Saya's first prototypes on breadboard , wiring PPG, temperature, humidity and motion sensors onto a shared I²C bus, resolving address conflicts, and driving motors and a piezo buzzer through transistor circuits. I did the initial schematic capture and component selection in <strong>Flux.ai</strong> and <strong>KiCad</strong>, then worked with an electronics engineer to take it to a manufacturable four-layer board. I read and correct the full manufacturing file set myself , schematics, PCB layout, Gerbers, BOMs and pick-and-place files.</p>
             <p>Other things I've built with my hands: <strong>my own PC from parts for KD 500</strong>, and <strong>my own RC car</strong>.</p>
           </div>
         </div>
@@ -417,7 +417,7 @@
           <div class="role">Before Saya</div>
           <div style="width:100%;">
             <h4 style="margin-bottom:5px;">Robotics build</h4>
-            <p>Designed and built a working <strong>robot</strong> last summer — the project where I first took an idea from loose parts to a finished, moving thing.</p>
+            <p>Designed and built a working <strong>robot</strong> last summer , the project where I first took an idea from loose parts to a finished, moving thing.</p>
             <div class="mrow">
               <video style="--r:0.5625;" controls muted playsinline preload="metadata" data-hoverplay poster="img/robot-poster.jpg"><source src="img/robot.mp4" type="video/mp4"></video>
               <img style="--r:0.564;object-position:50% 60%;" src="img/robot-build.jpg" alt="Veer assembling the robot" loading="lazy">
@@ -437,7 +437,7 @@
           <div class="role">Founder &amp; President</div>
           <div>
             <h4 style="margin-bottom:5px;"><a href="https://computerscienceclub.netlify.app" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">Computer Science Club · visit site ↗</a></h4>
-            <p>Founded and lead my school's CS club — and built its website too. I <strong>run coding competitions</strong> for members and <strong>organized a hackathon</strong> and negotiated <strong>KD 50 (about $160) in prize money</strong> from the school, brought in two cybersecurity professionals for <strong>"3 Keys to Digital Security"</strong> and ran a <strong>Cybersecurity Drive</strong> to help students and staff secure their devices, and <strong>led a team from the club to the iDRAK STEM challenge</strong>, where we placed first. <a href="https://www.instagram.com/aus_kuwait/" target="_blank" rel="noopener">AUS Instagram ↗</a></p>
+            <p>Founded and lead my school's CS club , and built its website too. I <strong>run coding competitions</strong> for members and <strong>organized a hackathon</strong> and negotiated <strong>KD 50 (about $160) in prize money</strong> from the school, brought in two cybersecurity professionals for <strong>"3 Keys to Digital Security"</strong> and ran a <strong>Cybersecurity Drive</strong> to help students and staff secure their devices, and <strong>led a team from the club to the iDRAK STEM challenge</strong>, where we placed first. <a href="https://www.instagram.com/aus_kuwait/" target="_blank" rel="noopener">AUS Instagram ↗</a></p>
             <div class="mrow">
               <video style="--r:0.5625;" controls muted playsinline preload="metadata" data-hoverplay poster="img/hackathon-awards-poster.jpg"><source src="img/hackathon-awards.mp4" type="video/mp4"></video>
               <img style="--r:0.75;" src="img/cyber-1.jpg" alt="Veer introducing the 3 Keys to Digital Security event as Event Champion" loading="lazy">
@@ -452,7 +452,7 @@
           <div class="role">1st Place · 2025</div>
           <div>
             <h4 style="margin-bottom:5px;"><a href="green-horizons.html" style="text-decoration:none;color:inherit;"><img src="img/gh-logo.png" alt="Green Horizons logo" style="height:26px;width:26px;vertical-align:-6px;margin-right:8px;">Reimagining Tomorrow: Kuwait's Youth in STEM · view project →</a></h4>
-            <p>My project <strong>"Green Horizons"</strong> placed <strong>1st</strong> in the bp Kuwait × iDRAK STEM innovation program — placing first of 15 teams with a self-watering garden built for Kuwait's heat. Covered by <strong>Kuwait Times</strong>. <a href="https://www.instagram.com/idrak.kw/" target="_blank" rel="noopener">iDRAK ↗</a></p>
+            <p>My project <strong>"Green Horizons"</strong> placed <strong>1st</strong> in the bp Kuwait × iDRAK STEM innovation program , placing first of 15 teams with a self-watering garden built for Kuwait's heat. Covered by <strong>Kuwait Times</strong>. <a href="https://www.instagram.com/idrak.kw/" target="_blank" rel="noopener">iDRAK ↗</a></p>
             <div class="pics">
               <img class="pic" src="img/idrak-3.jpg" alt="Green Horizons team with the first-place check" loading="lazy">
               <img class="pic" style="object-position:50% 22%;" src="img/gh-tower-night.jpg" alt="Veer planting the finished Green Horizons tower" loading="lazy">
@@ -463,7 +463,7 @@
           <div class="role">Qatar &amp; Turkey · awarded</div>
           <div>
             <h4 style="margin-bottom:5px;">Model UN</h4>
-            <p>Traveled internationally <strong>twice</strong> — conferences in <strong>Qatar</strong> and <strong>Turkey</strong> — and brought home <strong>two Best Delegate awards</strong> plus an <strong>Honorable Mention</strong>.</p>
+            <p>Traveled internationally <strong>twice</strong> , conferences in <strong>Qatar</strong> and <strong>Turkey</strong> , and brought home <strong>two Best Delegate awards</strong> plus an <strong>Honorable Mention</strong>.</p>
             <img class="pic" style="height:300px;object-position:50% 0%;" src="img/mun-team.jpg" alt="AUS Model UN delegation" loading="lazy">
           </div>
         </div>
@@ -471,7 +471,7 @@
           <div class="role">Theatre · stage</div>
           <div>
             <h4 style="margin-bottom:5px;">The Sound of Music</h4>
-            <p>Played <strong>Rolf</strong> in our school production of <em>The Sound of Music</em> — stepping on stage stretches a different kind of nerve than a circuit board.</p>
+            <p>Played <strong>Rolf</strong> in our school production of <em>The Sound of Music</em> , stepping on stage stretches a different kind of nerve than a circuit board.</p>
             <img class="pic" style="height:260px;object-position:50% 18%;" src="img/theatre-rolf.jpg" alt="Veer as Rolf in The Sound of Music" loading="lazy">
           </div>
         </div>
@@ -481,7 +481,7 @@
     <!-- PRESS -->
     <section class="sec" id="press">
       <div class="sec-head"><span class="sec-num"></span><h2>In the <span class="serif">press</span></h2></div>
-      <p class="sec-note">Coverage of my work — third-party validation I'm proud of.</p>
+      <p class="sec-note">Coverage of my work , third-party validation I'm proud of.</p>
       <div class="also">
         <a class="work" href="https://kuwaittimes.com/article/26672/kuwait/other-news/bp-kuwait-idrak-empower-youth-through-stem-innovation-program/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="role">Kuwait Times · Apr 2025 · read ↗</div>
@@ -494,7 +494,7 @@
     <!-- WORK EXPERIENCE -->
     <section class="sec" id="work">
       <div class="sec-head"><span class="sec-num"></span><h2>Work <span class="serif">experience</span></h2></div>
-      <p class="sec-note">Real-world engineering and software — I take ideas from code to finished, working things (I work in <strong>Python</strong> and <strong>HTML</strong>).</p>
+      <p class="sec-note">Real-world engineering and software , I take ideas from code to finished, working things (I work in <strong>Python</strong> and <strong>HTML</strong>).</p>
       <div class="also">
         <a class="work" href="https://gckuwait.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="role">Engineering Intern · 2026 · visit ↗</div>
@@ -526,7 +526,7 @@
     <!-- ACADEMICS -->
     <section class="sec" id="academics">
       <div class="sec-head"><span class="sec-num"></span><h2>In the <span class="serif">classroom</span></h2></div>
-      <p class="sec-note">I take the hardest courses my school offers, on purpose. <strong>16 AP exams</strong> by graduation — not for the transcript, but because the hard classes are the ones that give you tools you can actually build with.</p>
+      <p class="sec-note">I take the hardest courses my school offers, on purpose. <strong>16 AP exams</strong> by graduation , not for the transcript, but because the hard classes are the ones that give you tools you can actually build with.</p>
       <div class="also">
         <div class="work">
           <div class="role">16 AP exams · by graduation</div>
@@ -536,7 +536,7 @@
         <div class="work">
           <div class="role">AP Research · independent study</div>
           <h4>The class that became a paper</h4>
-          <p>AP Research let me spend a year on one question of my own choosing. That's where the first version of Saya came from — and the paper from it was published in the <em>National High School Journal of Science</em> in December 2026. A course requirement turned into real research.</p>
+          <p>AP Research let me spend a year on one question of my own choosing. That's where the first version of Saya came from , and the paper from it was published in the <em>National High School Journal of Science</em> in December 2026. A course requirement turned into real research.</p>
         </div>
       </div>
       <div class="also" style="margin-top:22px;">
@@ -545,7 +545,7 @@
           <div>
             <h4 style="margin-bottom:5px;">Honors &amp; awards</h4>
             <p><strong>Principal's List</strong> two years running, all A's. <strong>Honor Roll</strong> in grade 10. On track to graduate as <strong>salutatorian</strong>.</p>
-            <p><strong>AP Scholar</strong> from the College Board — 16 AP classes, passed every exam.</p>
+            <p><strong>AP Scholar</strong> from the College Board , 16 AP classes, passed every exam.</p>
             <p><strong>Most Improved</strong> awards in AP US History, AP Seminar, Spanish and PE.</p>
           </div>
         </div>
@@ -553,8 +553,8 @@
           <div class="role">Academics</div>
           <div>
             <h4 style="margin-bottom:5px;">College credit already earned</h4>
-            <p><strong>American University, Washington DC</strong> — Sustainable Development and Design, summer 2024.</p>
-          <p><strong>UC San Diego</strong> — credit for the independent research paper behind Saya.</p>
+            <p><strong>American University, Washington DC</strong> , Sustainable Development and Design, summer 2024.</p>
+          <p><strong>UC San Diego</strong> , credit for the independent research paper behind Saya.</p>
           <p>Plus summer programs at <strong>UC Berkeley</strong> (engineering) and <strong>Stanford</strong> (AI and machine learning with NVIDIA).</p>
           </div>
         </div>
@@ -562,7 +562,7 @@
           <div class="role">Academics</div>
           <div>
             <h4 style="margin-bottom:5px;">What difficulty is for</h4>
-            <p>Nothing I've built came from a class that was easy. The value of a hard course isn't the grade — it's that afterwards you can attempt things you couldn't attempt before.</p>
+            <p>Nothing I've built came from a class that was easy. The value of a hard course isn't the grade , it's that afterwards you can attempt things you couldn't attempt before.</p>
           </div>
         </div>
       </div>
@@ -611,19 +611,19 @@
           <div style="width:100%;">
             <h4 style="margin-bottom:5px;">Music &amp; languages</h4>
             <p>I sing devotional songs and play <strong>harmonium and tabla</strong>.</p>
-            <p>I read, write and speak <strong>English, Punjabi, Spanish and Arabic</strong> — which matters more than it sounds: many of the workers in my study speak Punjabi, so I can talk to them directly.</p>
+            <p>I read, write and speak <strong>English, Punjabi, Spanish and Arabic</strong> , which matters more than it sounds: many of the workers in my study speak Punjabi, so I can talk to them directly.</p>
           </div>
         </div>
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">Dungeons &amp; Dragons</h4>
-            <p>I build worlds and run campaigns. Running a table is its own kind of systems design — you write the rules, then watch people find every gap in them. It's also where my frustration at <em>only</em> being able to describe things I imagined first pushed me toward building real ones. I'm the group's Game Master.</p>
+            <p>I build worlds and run campaigns. Running a table is its own kind of systems design , you write the rules, then watch people find every gap in them. It's also where my frustration at <em>only</em> being able to describe things I imagined first pushed me toward building real ones. I'm the group's Game Master.</p>
           </div>
         </div>
         <div class="work">
           <div>
             <h4 style="margin-bottom:5px;">Speedcubing</h4>
-            <p>Hooked on solving the Rubik's cube fast — pure pattern recognition under time pressure.</p>
+            <p>Hooked on solving the Rubik's cube fast , pure pattern recognition under time pressure.</p>
           </div>
         </div>
       </div>
@@ -658,10 +658,10 @@
       <div class="sec-head"><span class="sec-num"></span><h2>A bit <span class="serif">more</span></h2></div>
       <div class="about" style="margin-top:22px;">
         <div class="about-text">
-          <p>I'm an American student of Indian descent, born and raised in Kuwait — a vantage point between worlds that taught me to notice things other people walk past.</p>
-          <p>I'm a practicing Sikh. I keep my hair and beard unshorn, sing kirtan, and play the harmonium in our congregation — staying true to my roots is part of who I am, not separate from it.</p>
-          <p>That rootedness is also the thread through everything I make: I fixate on a problem I can't let go of, then build my way toward an answer — a heat-safety wearable, a game world, a club, a website.</p>
-          <p>In school I've earned a place on the <strong>Principal's List</strong> and <strong>Honor Roll</strong> — and most of my energy goes into Saya and the research behind it, but I'm always building something.</p>
+          <p>I'm an American student of Indian descent, born and raised in Kuwait, a vantage point between worlds that taught me to notice things other people walk past.</p>
+          <p>I'm a practicing Sikh. I keep my hair and beard unshorn, sing kirtan, and play the harmonium in our congregation, staying true to my roots is part of who I am, not separate from it.</p>
+          <p>That rootedness is also the thread through everything I make: I fixate on a problem I can't let go of, then build my way toward an answer, a heat-safety wearable, a game world, a club, a website.</p>
+          <p>In school I've earned a place on the <strong>Principal's List</strong> and <strong>Honor Roll</strong>, and most of my energy goes into Saya and the research behind it, but I'm always building something.</p>
         </div>
         <div class="contact-card" id="contact">
           <div class="heatline" style="margin-bottom:18px;"></div>
