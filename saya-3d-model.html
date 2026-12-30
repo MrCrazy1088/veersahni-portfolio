@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Saya · Enclosure 3D Model</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js",
+    "three/addons/exporters/OBJExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js",
+    "three/addons/exporters/GLTFExporter.js": "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT",
+    "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js": "sha384-4rziNxOBZKQ69i+w+f89KJ55TCYquwchVbByQwmaOeIOXdOU2PLDn3kOfXHwIJC9",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/OBJExporter.js": "sha384-nbwtoZENJD3Vq+ACK0CuGQdPMuDWHkamC2KJD70EV5nfg6jQjfppKOea07YJN+N3",
+    "https://unpkg.com/three@0.184.0/examples/jsm/exporters/GLTFExporter.js": "sha384-VofkvpG6HERhFCYbsUOHeNXBCqID2nfqkQqnVzE1jc/oPcz+qJ13ADdXH08hE+cQ"
+  }
+}
+</script>
+<style>
+  html,body{margin:0;height:100%;background:#f0eee9;font-family:'Space Grotesk',system-ui,sans-serif;}
+  three-d-stage:not(:defined){visibility:hidden;}
+  three-d-stage{width:100vw;height:100vh;display:block;}
+  #ctl{position:fixed;left:14px;top:14px;display:flex;gap:8px;z-index:5;}
+  #ctl button{font:600 13px system-ui,sans-serif;padding:9px 14px;border-radius:8px;border:1.5px solid #1b1b1b;background:#fff;color:#1b1b1b;cursor:pointer;}
+  #ctl button[aria-pressed=true]{background:#1b1b1b;color:#fff;}
+</style>
+</head>
+<body>
+<three-d-stage name="saya-enclosure" autorotate></three-d-stage>
+<div id="ctl"><button id="bx" aria-pressed="true">Spread the layers</button><button id="ba" aria-pressed="false">Assembled</button></div>
+<script src="three-d-stage.js"></script>
+<script type="module">
+const stage = document.querySelector('three-d-stage');
+const { THREE } = await stage.ready;
+const mm = v => v/1000;
+
+// ---- real sizes (mm). Board: 41.89 x 34.43 x 1.6 (4-layer). LED panel: 30 x 30.
+// Case inner just clears the board; walls 2 mm. Case is ONE piece: base + walls.
+const PCB_L=mm(41.89), PCB_W=mm(34.43), PCB_T=mm(1.6);
+const WALL=mm(2), FLOOR=mm(1.6), CLR=mm(0.6);
+const IN_L=PCB_L+2*CLR, IN_W=PCB_W+2*CLR;
+const OUT_L=IN_L+2*WALL, OUT_W=IN_W+2*WALL, R=mm(5);
+const MOTOR_D=mm(10), MOTOR_T=mm(2.7);
+const BATT_T=mm(4.5), DIV_T=mm(1), LED_T=mm(1.6), ACR_T=mm(2);
+// stack heights inside the case, bottom up
+const yFloorTop=FLOOR;
+const yPCB=yFloorTop+MOTOR_T+mm(0.4);           // board sits above the motors
+const yBatt=yPCB+PCB_T+mm(1.6);                 // components on the board
+const yDiv=yBatt+BATT_T+mm(0.3);
+const yLED=yDiv+DIV_T+mm(0.3);
+const yAcr=yLED+LED_T+mm(0.4);
+const CASE_H=yAcr+ACR_T;                         // walls rise to the acrylic top
+
+function rr(w,l,r){const s=new THREE.Shape(),x=-w/2,y=-l/2;
+  s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+l-r);s.quadraticCurveTo(x+w,y+l,x+w-r,y+l);
+  s.lineTo(x+r,y+l);s.quadraticCurveTo(x,y+l,x,y+l-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
+function slab(w,l,r,h,holes=[]){const s=rr(w,l,r);holes.forEach(hh=>s.holes.push(hh));
+  const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:10});g.rotateX(-Math.PI/2);return g;}
+function circ(x,z,r){const p=new THREE.Path();p.absarc(x,-z,r,0,Math.PI*2,true);return p;}   // shape-space y = -z after rotateX
+
+const M=(name,color,o={})=>new THREE.MeshStandardMaterial(Object.assign({name,color,roughness:0.55,metalness:0.05},o));
+const mCase=M('case_orange',0xd9732f,{transparent:true,opacity:0.35,depthWrite:false,side:THREE.DoubleSide});
+const mCaseSolid=M('case_orange_edge',0xc0601f);
+const mPCB=M('pcb',0x1f6b40,{roughness:0.6,metalness:0.2});
+const mChip=M('chip',0x1a1a1a,{roughness:0.4,metalness:0.4});
+const mMotor=M('coin_motor',0xb9b9b9,{metalness:0.7,roughness:0.35});
+const mBatt=M('lipo',0xc9d0d6,{metalness:0.6,roughness:0.3});
+const mDiv=M('divider',0xbdbdbd);
+const mLEDb=M('led_board',0x16231a);
+const mLED=M('led',0xffffff,{emissive:0x3fe08a,emissiveIntensity:1.1,roughness:0.3});
+const mAcr=M('acrylic',0xdbeaf5,{transparent:true,opacity:0.28,roughness:0.05,depthWrite:false});
+const mBtn=M('button',0x2b2b2b);
+
+const parts=[]; // {obj, y, spread}
+const add=(o,spread)=>{parts.push({o,y:o.position.y,spread});return o;};
+const root=new THREE.Group();
+
+// 1. CASE: base (floor) with two sensor holes + walls, one piece
+const sensorHoles=[circ(mm(3),mm(0),mm(3)),circ(mm(-5),mm(4),mm(1.5))];
+const floor=new THREE.Mesh(slab(OUT_L,OUT_W,R,FLOOR,sensorHoles),mCase); floor.name='case_base_with_sensor_holes';
+const walls=new THREE.Mesh(slab(OUT_L,OUT_W,R,CASE_H-FLOOR,[rr(IN_L,IN_W,R-WALL)]),mCase); walls.name='case_walls'; walls.position.y=FLOOR;
+const caseG=new THREE.Group(); caseG.name='case_one_piece'; caseG.add(floor,walls);
+// motor indents shown as rings on the floor
+for(const x of [mm(-12),mm(12)]){const ring=new THREE.Mesh(new THREE.RingGeometry(MOTOR_D/2,MOTOR_D/2+mm(0.8),32),mCaseSolid);ring.rotation.x=-Math.PI/2;ring.position.set(x,FLOOR+mm(0.01),mm(-6));caseG.add(ring);}
+// sound holes on the side wall (+x short? use -z long side)
+for(let i=0;i<4;i++)for(let j=0;j<2;j++){const h=new THREE.Mesh(new THREE.CylinderGeometry(mm(0.6),mm(0.6),WALL+mm(0.4),12),mChip);
+  h.rotation.x=Math.PI/2;h.position.set(mm(8)+i*mm(2),yPCB+mm(2.2)+j*mm(1.8),-OUT_W/2+WALL/2);caseG.add(h);}
+// embossed wordmark area on the front wall
+add(caseG,0); root.add(caseG);
+
+// 2. coin motors in the base indents
+for(const x of [mm(-12),mm(12)]){const m=new THREE.Mesh(new THREE.CylinderGeometry(MOTOR_D/2,MOTOR_D/2,MOTOR_T,32),mMotor);
+  m.name='coin_vibration_motor';m.position.set(x,FLOOR+MOTOR_T/2,mm(-6));root.add(add(m,1));}
+
+// 3. push button sticking out of the side (+x short side)
+const btn=new THREE.Mesh(new THREE.CylinderGeometry(mm(1.6),mm(1.6),WALL+mm(2.4),20),mBtn); btn.name='push_button';
+btn.rotation.z=Math.PI/2; btn.position.set(OUT_L/2+mm(0.6),yPCB+PCB_T/2,mm(4)); root.add(add(btn,2));
+
+// 4. 4-layer board with ESP32 module, buzzer and sensors
+const pcbG=new THREE.Group(); pcbG.name='pcb_4_layer';
+const pcb=new THREE.Mesh(new THREE.BoxGeometry(PCB_L,PCB_T,PCB_W),mPCB); pcb.position.y=PCB_T/2; pcbG.add(pcb);
+const esp=new THREE.Mesh(new THREE.BoxGeometry(mm(13),mm(2.4),mm(16)),mChip); esp.name='esp32_module'; esp.position.set(mm(-8),PCB_T+mm(1.2),mm(4)); pcbG.add(esp);
+const buz=new THREE.Mesh(new THREE.CylinderGeometry(mm(4.5),mm(4.5),mm(2.5),24),mChip); buz.name='buzzer'; buz.position.set(mm(11),PCB_T+mm(1.25),mm(-9)); pcbG.add(buz);
+const ppg=new THREE.Mesh(new THREE.BoxGeometry(mm(4.3),mm(1),mm(2.9)),mChip); ppg.name='heart_rate_sensor_underside'; ppg.position.set(mm(3),-mm(0.5),0); pcbG.add(ppg);
+pcbG.position.y=yPCB; root.add(add(pcbG,3));
+
+// 5. LiPo battery
+const batt=new THREE.Mesh(new THREE.BoxGeometry(mm(34),BATT_T,mm(26)),mBatt); batt.name='lipo_battery';
+batt.position.y=yBatt+BATT_T/2; root.add(add(batt,4));
+
+// 6. divider with a cut for the LED wires
+const notch=new THREE.Path(); {const x=mm(-3),z=mm(-10),w=mm(6),d=mm(3); notch.moveTo(x,-z);notch.lineTo(x+w,-z);notch.lineTo(x+w,-(z+d));notch.lineTo(x,-(z+d));notch.lineTo(x,-z);}
+const div=new THREE.Mesh(slab(IN_L-mm(0.4),IN_W-mm(0.4),R-WALL,DIV_T,[notch]),mDiv); div.name='divider_with_wire_cut';
+div.position.y=yDiv; root.add(add(div,5));
+
+// 7. 4 x 4 LED panel, 30 x 30 mm
+const ledG=new THREE.Group(); ledG.name='led_panel_4x4';
+const lb=new THREE.Mesh(new THREE.BoxGeometry(mm(30),LED_T,mm(30)),mLEDb); lb.position.y=LED_T/2; ledG.add(lb);
+for(let i=0;i<4;i++)for(let j=0;j<4;j++){const d=new THREE.Mesh(new THREE.BoxGeometry(mm(5),mm(1),mm(5)),mLED);
+  d.position.set(mm(-11.25)+i*mm(7.5),LED_T+mm(0.5),mm(-11.25)+j*mm(7.5));ledG.add(d);}
+ledG.position.y=yLED; root.add(add(ledG,6));
+
+// 8. clear acrylic top
+const acr=new THREE.Mesh(slab(IN_L-mm(0.2),IN_W-mm(0.2),R-WALL,ACR_T),mAcr); acr.name='clear_acrylic_top';
+acr.position.y=yAcr; acr.renderOrder=3; root.add(add(acr,7));
+
+// spread / assemble
+const GAP=mm(5); let target=1, cur=1;
+function place(t){for(const p of parts){p.o.position.y=p.y+p.spread*GAP*t;}}
+place(0);
+const center=()=>{const b=new THREE.Box3().setFromObject(root);return b.getCenter(new THREE.Vector3());};
+const holder=new THREE.Group(); holder.add(root);
+place(1); root.position.sub(center());
+stage.setObject(holder);
+function tick(){cur+= (target-cur)*0.12; if(Math.abs(target-cur)<0.002) cur=target; place(cur); if(cur!==target) requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+const bx=document.getElementById('bx'), ba=document.getElementById('ba');
+bx.onclick=()=>{target=1;bx.setAttribute('aria-pressed','true');ba.setAttribute('aria-pressed','false');requestAnimationFrame(tick);};
+ba.onclick=()=>{target=0;ba.setAttribute('aria-pressed','true');bx.setAttribute('aria-pressed','false');requestAnimationFrame(tick);};
+console.log('case outer mm', (OUT_L*1000).toFixed(1),(OUT_W*1000).toFixed(1),(CASE_H*1000).toFixed(1));
+</script>
+</body>
+</html>
